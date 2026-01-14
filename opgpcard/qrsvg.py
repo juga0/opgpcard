@@ -34,8 +34,10 @@ __all__ = ['gen_qr_svgimage', 'extract_qr_elem_path', 'obtain_qr_svg_width',
 def gen_qr_svgimage(vcard, qr_path):
     qr = QRCode(image_factory=SvgPathImage)
     qr.add_data(vcard)
-    # img = qr.make_image(image_factory=SvgPathImage)
-    img = qr.make_image(fit=True)
+    # Use fit=True with make() to automatically determine best QR size,
+    # not with make_image() which would pass it to lxml and cause issues
+    qr.make(fit=True)
+    img = qr.make_image()
     # NOTE: img.get_image() will return a lxml svg element,
     # but without the qr path element.
     # Probably there is other way to obtain it other than having to save
